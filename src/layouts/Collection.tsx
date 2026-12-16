@@ -39,7 +39,6 @@ const Collection = () => {
                   <span className="micro">{String(picture.id + 1).padStart(2, "0")}</span>
                   <h3>{picture.explain}</h3>
                   <span className="art-card__arrow" aria-hidden="true">↗</span>
-                  {picture.description && <p className="art-card__subtitle">{picture.description}</p>}
                 </div>
               </Link>
             </article>
