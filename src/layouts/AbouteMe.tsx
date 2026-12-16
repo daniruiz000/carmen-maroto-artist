@@ -16,7 +16,7 @@ const AboutMe = () => (
     </section>
     <section className="artist__statement">
       <img src={fotoDetalle} alt="Carmen Maroto sentada entre sus cuadros" width={1616} height={1080} loading="lazy" decoding="async" />
-      <div><p className="eyebrow"><span aria-hidden="true" /> Sobre esta galería</p><h2>Una selección personal</h2><p>Aquí comparto algunas de mis obras. Espero que disfrutéis al mirarlas tanto como yo he disfrutado pintándolas.</p></div>
+      <div><p className="eyebrow"><span aria-hidden="true" /> Sobre esta galería</p><h2>Una selección personal</h2><p>Aquí comparto algunas de mis obras. Espero que disfrutéis al contemplarlas tanto como yo he disfrutado pintándolas.</p></div>
     </section>
   </div>
 );
