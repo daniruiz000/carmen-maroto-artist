@@ -116,16 +116,7 @@ const hidden = new Set(catalogue.hidden);
 const seen = new Set(originals.map(({ id }) => id));
 const imported: Picture[] = [];
 for (const work of catalogue.works) {
-  if (
-    !Number.isSafeInteger(work.id) ||
-    work.id < originals.length ||
-    seen.has(work.id) ||
-    hidden.has(work.id) ||
-    (work.status !== undefined && work.status !== "published") ||
-    typeof work.title !== "string" ||
-    !work.title.trim() ||
-    !/^galeria-obras\/[a-f0-9]{64}\.webp$/.test(work.asset)
-  ) continue;
+  if (!Number.isSafeInteger(work.id) || work.id < originals.length || seen.has(work.id) || hidden.has(work.id) || (work.status !== undefined && work.status !== "published") || typeof work.title !== "string" || !work.title.trim() || !/^galeria-obras\/[a-f0-9]{64}\.webp$/.test(work.asset)) continue;
   seen.add(work.id);
   const title = work.title.trim();
   imported.push({
@@ -138,7 +129,4 @@ for (const work of catalogue.works) {
   });
 }
 
-export const picturesArray = [
-  ...originals.filter(({ id }) => !hidden.has(id)),
-  ...imported.sort((a, b) => a.id - b.id),
-];
+export const picturesArray = [...originals.filter(({ id }) => !hidden.has(id)), ...imported.sort((a, b) => a.id - b.id)];
