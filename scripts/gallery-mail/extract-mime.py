@@ -13,7 +13,7 @@ def refuse(reason):
     print(json.dumps({"error": reason}, ensure_ascii=False))
     raise SystemExit(2)
 
-ADD_SUBJECT = re.compile(r"^\s*a(?:ñ|n)adir\s*:", re.IGNORECASE)
+ADD_SUBJECT = re.compile(r'^\s*["“«]?\s*a(?:ñ|n)adir(?:\s*:\s*|\s+)\S', re.IGNORECASE)
 BLOCK_TAGS = {"div", "p", "br", "li", "section", "article", "h1", "h2"}
 VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input",
              "link", "meta", "param", "source", "track", "wbr"}

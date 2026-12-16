@@ -36,6 +36,9 @@ class ExtractionTests(unittest.TestCase):
     def test_html_only_keeps_work_without_signature_script_or_quotes(self):
         value = extract("Añadir: Luz", html='<p>El silencio de un patio al caer la tarde.</p><div class="gmail_signature">Privado</div><script>oculto</script><blockquote>Otro mensaje</blockquote>')
         self.assertEqual(value["authorText"],"El silencio de un patio al caer la tarde.")
+    def test_text_on_subject_with_quotes_and_missing_colon(self):
+        value = extract('" Añadir Fuerza "', 'La fuerza del movimiento.')
+        self.assertEqual(value['authorText'], 'La fuerza del movimiento.')
     def test_blank_and_retire_never_provide_authored_text(self):
         self.assertIsNone(extract("Añadir: Luz")["authorText"])
         self.assertIsNone(extract("Retirar: CM-001", "Un subtítulo que no corresponde.")["authorText"])

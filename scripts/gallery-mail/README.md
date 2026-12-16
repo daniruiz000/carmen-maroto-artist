@@ -49,3 +49,5 @@ circuito real completo se necesita al menos un correo de prueba del remitente
 autorizado.
 
 Durante el despliegue el procesador admite catálogos v1 y v2. La galería unificada usa v2 y mantiene los códigos y los mensajes ya procesados.
+
+Si el comando y su argumento quedan claros, se toleran los dos puntos omitidos y comillas emparejadas alrededor del asunto. Se sigue exigiendo remitente autenticado, foto única para altas y código CM exacto para retirar.

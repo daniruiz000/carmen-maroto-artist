@@ -1,10 +1,11 @@
 {
   "version": 2,
-  "nextId": 14,
+  "nextId": 15,
   "processed": [
     "31e60d0ee648d679bb4ccb94d5524ff69bebfa2a48bef4648bf5628e69f378e1",
     "e6dc915d716acbd8d58205014fe237092f5c4168383c274bc8b2b9d98bc623ee",
-    "a5a6e2e24ff487874992c456c18678ff4cebebbd0901ccb28e858442a34622b8"
+    "a5a6e2e24ff487874992c456c18678ff4cebebbd0901ccb28e858442a34622b8",
+    "18d6386dc80204314459e3f678baea97b19f058589a2769cfba00f27d9df0649"
   ],
   "works": [
     {
@@ -173,6 +174,18 @@
       "framing": "contain",
       "status": "published",
       "description": "Por momentos parece que vas a reconocer una letra o una figura. Cuando se te escapa, queda esa duda tan familiar: si estaba ahí o la pusiste tú."
+    },
+    {
+      "id": 13,
+      "code": "CM-014",
+      "title": "Fuerza",
+      "images": [
+        "galeria-obras/9cd8ac1dab4a58ca8e21d013a363f896b99a4fe168f23da55c994fdee84b1a69.webp"
+      ],
+      "digest": "9cd8ac1dab4a58ca8e21d013a363f896b99a4fe168f23da55c994fdee84b1a69",
+      "framing": "contain",
+      "status": "published",
+      "description": "La superficie parece en calma hasta que una franja áspera la atraviesa. Tiene la fuerza de algo que ha aguantado mucho y, al fin, deja una marca."
     }
   ]
 }

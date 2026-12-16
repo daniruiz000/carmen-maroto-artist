@@ -7,7 +7,8 @@ export const blank = () => ({ version: 2, nextId: 1, processed: [], works: [] })
 const reject = code => { throw Object.assign(new Error(code), { code }); };
 const sha = value => createHash('sha256').update(value).digest('hex');
 const name = (header, expected) => String(header.name ?? '').toLowerCase() === expected;
-const commandRE = /^(a(?:ñ|n)adir|retirar)\s*:\s*(.+)$/iu;
+const commandRE = /^(a(?:ñ|n)adir|retirar)(?:\s*:\s*|\s+)(.+)$/iu;
+const closingQuote = { '"': '"', '“': '”', '«': '»' };
 
 export function verifyHeaders(headers) {
   if (!Array.isArray(headers)) reject('cabeceras-invalidas');
@@ -29,9 +30,12 @@ export function verifyHeaders(headers) {
   if (subjects.length !== 1) reject('asunto-no-valido');
   const subject = String(subjects[0].value).normalize('NFC').trim();
   if (/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/u.test(subject)) reject('asunto-no-valido');
-  const m = commandRE.exec(subject);
+  const close = closingQuote[subject[0]];
+  const command = close ? (subject.endsWith(close) ? subject.slice(1, -1).trim() : '') : subject;
+  const m = commandRE.exec(command);
   if (!m) reject('orden-no-reconocida');
   const value = m[2].trim();
+  if (!value || /^[:"“”«»]/u.test(value)) reject('asunto-no-valido');
   if (m[1].toLowerCase() === 'retirar') {
     if (!/^CM-\d{3,5}$/i.test(value)) reject('codigo-no-valido');
     const id = Number(value.slice(3)) - 1;

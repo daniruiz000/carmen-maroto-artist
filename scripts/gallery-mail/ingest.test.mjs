@@ -82,3 +82,13 @@ test('withdrawal ignores any text and preserves the existing optional descriptio
   assert.equal(retired.catalogue.works[0].description,'El eco de una tarde.');
   assert.equal(retired.catalogue.works[0].status,'retired');
 });
+
+test('small subject typos are accepted without accepting an ambiguous command', () => {
+  for (const subject of ['Añadir Fuerza','" Añadir Fuerza "','«Añadir: Fuerza»','“ Añadir Fuerza ”']) {
+    assert.deepEqual(verifyHeaders(headers(subject)), {type:'add', title:'Fuerza'});
+  }
+  assert.deepEqual(verifyHeaders(headers('Retirar CM-011')), {type:'remove', id:10});
+  for (const subject of ['AñadirFuerza','Añadir :','Añadir:: Fuerza','"Añadir Fuerza','Retirar Fuerza','Hola, añadir Fuerza']) {
+    assert.throws(() => verifyHeaders(headers(subject)));
+  }
+});
