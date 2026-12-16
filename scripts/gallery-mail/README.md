@@ -12,7 +12,10 @@ hace que el Render existente publique la nueva versión.
 - `Añadir: Título del cuadro` en el asunto y **una** foto JPG, PNG o WebP adjunta.
 - `Retirar: CM-011` en el asunto, sin adjuntos. El código aparece en la ficha.
 - Enviar desde el correo público autorizado de Carmen a la cuenta receptora
-  acordada. El sistema ignora el texto del mensaje, firmas y enlaces.
+  acordada. Para un alta puedes escribir dos o tres líneas de descripción en el
+  cuerpo, sin saludo ni firma. Si no escribes nada, el asistente propone una
+  lectura breve del título y de la foto. Aparece solo en «Sobre la obra». Se
+  descartan firmas, enlaces, datos de contacto y texto citado.
 - No hay aprobación manual para mensajes que cumplen todas las reglas. Un correo
   que no se autentica o cuyo contenido no es válido no cambia la web.
 - Retirar oculta la ficha y conserva el registro y la imagen para poder recuperarla.
@@ -22,12 +25,16 @@ hace que el Render existente publique la nueva versión.
 ## Contrato del procesador
 
 `extract-mime.py` recibe un JSON por stdin con `raw` (Gmail API raw),
-`messageId` y `catalogue`; filtra las cabeceras, ignora el cuerpo y devuelve el
+`messageId` y `catalogue`; filtra las cabeceras, extrae solo el texto de obra de una alta y devuelve el
 JSON para `cli.mjs`. Este exige remitente exacto y cabecera de autenticación
 de Gmail con DKIM y DMARC verificados. Reencuadra dentro de un límite de tamaño sin
 recortar, conserva las proporciones, corrige orientación y elimina metadatos de
 la imagen. El resultado contiene el catálogo propuesto y, en un alta, el WebP.
 No hay efectos de red, escritura del buzón ni despliegue en el procesador.
+En el catálogo v2, el texto de Carmen válido tiene prioridad. Si no hay texto,
+la tarea inspecciona el WebP y vuelve a correr el procesador con la descripción
+propuesta, sin publicar la primera salida provisional. La descripción se guarda
+como texto plano en la ficha. Las retiradas no usan el cuerpo.
 
 La integración actualiza únicamente `public/galeria-obras/catalogo.json` y, al
 añadir, `public/galeria-obras/<digest>.webp` en un mismo commit no forzado.

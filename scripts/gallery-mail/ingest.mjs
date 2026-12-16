@@ -93,7 +93,18 @@ export async function normalizeImage(bytes) {
 
 export const codeOf = id => `CM-${String(id + 1).padStart(3, '0')}`;
 
-export async function prepareUpdate({ catalogue, messageId, headers, image = null }) {
+
+export function publicArtworkText(value) {
+  if (typeof value !== 'string' || value.length > 700 ||
+      /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/u.test(value)) return null;
+  const text = value.normalize('NFC').trim().replace(/\s+/gu, ' ');
+  if (Array.from(text).length > 420 || !/\p{L}.*\s.*\p{L}/u.test(text) ||
+      /[<>@]|https?:|www\.|\bmailto:|(?:\+?\d[\s().-]*){8,}|\b(?:reti(?:ra|rar)|a(?:ñ|n)adir)\s*:|\b(?:tel[eé]fono|m[oó]vil|direcci[oó]n|correo)\s*:/iu.test(text) ||
+      /^(?:hola\b|(?:te\s+)?adjunto\b|te (?:mando|env[ií]o) (?:la|una) (?:foto|imagen)\b|descripci[oó]n:)/iu.test(text)) return null;
+  return text;
+}
+
+export async function prepareUpdate({ catalogue, messageId, headers, image = null, authorText = null, generatedDescription = null }) {
   const cat = parseCatalog(catalogue);
   if (typeof messageId !== 'string' || !/^[a-f0-9]{8,64}$/i.test(messageId)) reject('identificador-no-valido');
   const cmd = verifyHeaders(headers);
@@ -123,9 +134,12 @@ export async function prepareUpdate({ catalogue, messageId, headers, image = nul
   if (cat.nextId > 99999) reject('catalogo-completo');
   const asset = `galeria-obras/${digest}.webp`;
   cat.nextId++;
+  const authored = cat.version === 2 ? publicArtworkText(authorText) : null;
+  const generated = cat.version === 2 && !authored ? publicArtworkText(generatedDescription) : null;
+  const description = authored ?? generated;
   cat.works.push(cat.version === 1
     ? { id, title: cmd.title, asset, digest }
-    : { id, code: codeOf(id), title: cmd.title, images: [asset], digest, framing: 'contain', status: 'published' });
+    : { id, code: codeOf(id), title: cmd.title, images: [asset], digest, framing: 'contain', status: 'published', ...(description ? { description } : {}) });
   cat.processed.push(event);
-  return result(true, codeOf(id), asset, imageBytes);
+  return { ...result(true, codeOf(id), asset, imageBytes), descriptionSource: authored ? 'author' : generated ? 'generated' : null };
 }

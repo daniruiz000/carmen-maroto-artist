@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
-import { blank, parseCatalog, verifyHeaders, prepareUpdate, normalizeImage } from './ingest.mjs';
+import { blank, parseCatalog, publicArtworkText, verifyHeaders, prepareUpdate, normalizeImage } from './ingest.mjs';
 const headers = subject => [
   {name:'Received',value:'from mail-example.google.com by mx.google.com with ESMTPS;'},
   {name:'Authentication-Results',value:'mx.google.com; dkim=pass header.i=@gmail.com; dmarc=pass (p=NONE) header.from=gmail.com'},
@@ -58,4 +58,27 @@ test('unified retirement treats an original and an emailed work equally', async 
   await assert.rejects(prepareUpdate({catalogue:both.catalogue,messageId:'abcdef15',headers:headers('Retirar: CM-003')}),{code:'obra-no-encontrada'});
   assert.throws(() => parseCatalog({...cat,works:[{...old,code:'CM-009'}]}),{code:'catalogo-no-valido'});
   assert.throws(() => parseCatalog({...cat,works:[{...old,images:['../outside.jpg']}]}),{code:'catalogo-no-valido'});
+});
+
+test('uses Carmen’s text in preference to any generated reading', async () => {
+  const authorText = 'La calma que queda al cerrar una puerta.';
+  const added = await prepareUpdate({catalogue:blank(),messageId:'abcdef22',headers:headers('Añadir: Atardecer'),image:photo,authorText,generatedDescription:'Otra lectura del cuadro.'});
+  assert.equal(added.descriptionSource,'author');
+  assert.equal(added.catalogue.works[0].description,authorText);
+});
+test('blank or unsafe authored text uses only a valid generated description', async () => {
+  const args = {catalogue:blank(),messageId:'abcdef23',headers:headers('Añadir: Atardecer'),image:photo};
+  const empty = await prepareUpdate(args);
+  assert.equal(empty.descriptionSource,null);
+  assert.equal(empty.catalogue.works[0].description,undefined);
+  const added = await prepareUpdate({...args,authorText:'Teléfono: 612 345 678',generatedDescription:'Queda la tranquilidad de un patio al caer la tarde.'});
+  assert.equal(added.descriptionSource,'generated');
+  assert.equal(added.catalogue.works[0].description,'Queda la tranquilidad de un patio al caer la tarde.');
+  for (const unsafe of ['Hola Dani', 'www.example.test texto', 'Retirar: CM-001', 'Enviado a hola@example.test', 'Te mando la foto del cuadro', '<b>texto privado</b>']) assert.equal(publicArtworkText(unsafe),null);
+});
+test('withdrawal ignores any text and preserves the existing optional description', async () => {
+  const added = await prepareUpdate({catalogue:blank(),messageId:'abcdef24',headers:headers('Añadir: Atardecer'),image:photo,authorText:'El eco de una tarde.'});
+  const retired = await prepareUpdate({catalogue:added.catalogue,messageId:'abcdef25',headers:headers('Retirar: CM-001'),authorText:'Este texto no es parte de la obra.'});
+  assert.equal(retired.catalogue.works[0].description,'El eco de una tarde.');
+  assert.equal(retired.catalogue.works[0].status,'retired');
 });
