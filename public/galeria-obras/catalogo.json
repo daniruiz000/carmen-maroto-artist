@@ -1,7 +1,30 @@
 {
   "version": 1,
-  "nextId": 11,
-  "processed": [],
+  "nextId": 14,
+  "processed": [
+    "31e60d0ee648d679bb4ccb94d5524ff69bebfa2a48bef4648bf5628e69f378e1",
+    "e6dc915d716acbd8d58205014fe237092f5c4168383c274bc8b2b9d98bc623ee",
+    "a5a6e2e24ff487874992c456c18678ff4cebebbd0901ccb28e858442a34622b8"
+  ],
   "hidden": [],
-  "works": []
+  "works": [
+    {
+      "id": 10,
+      "title": "Entre tierras",
+      "asset": "galeria-obras/528380e84032eb9d6b07da31f228e3b0630afd2607f1797abb5a3e784d0e8838.webp",
+      "digest": "528380e84032eb9d6b07da31f228e3b0630afd2607f1797abb5a3e784d0e8838"
+    },
+    {
+      "id": 11,
+      "title": "tierras y aguas",
+      "asset": "galeria-obras/77a9101adade73311368a9e1d5f04049c87a6972f626f7c568cde43cfd467389.webp",
+      "digest": "77a9101adade73311368a9e1d5f04049c87a6972f626f7c568cde43cfd467389"
+    },
+    {
+      "id": 12,
+      "title": "Imitaciones",
+      "asset": "galeria-obras/f338ecedecb93a86f706eb08b0f96df91a621dfe50c4022a3ab8d3d1f34eb648.webp",
+      "digest": "f338ecedecb93a86f706eb08b0f96df91a621dfe50c4022a3ab8d3d1f34eb648"
+    }
+  ]
 }
