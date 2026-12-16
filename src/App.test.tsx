@@ -34,5 +34,13 @@ test("preserves the contact route and handles an unknown work", async () => {
   fireEvent.click(screen.getAllByRole("link", { name: /^Contacto/i })[0]);
   expect(await screen.findByRole("heading", { name: /Hablemos de pintura/i })).toBeVisible();
   expect(screen.getByRole("link", { name: /Correo electrónico/i })).toHaveAttribute("href", expect.stringMatching(/^mailto:/));
-  expect(screen.getByRole("link", { name: /Teléfono/i })).toHaveAttribute("href", expect.stringMatching(/^tel:/));
+  expect(document.querySelector('a[href^="tel:"]')).not.toBeInTheDocument();
+});
+
+test("shows the full studio portrait in La artista", async () => {
+  render(<App />);
+  fireEvent.click(screen.getAllByRole("link", { name: /^La artista/i })[0]);
+  const portrait = await screen.findByRole("img", { name: /Carmen Maroto sentada entre sus cuadros/i });
+  expect(portrait).toHaveAttribute("width", "1616");
+  expect(portrait).toHaveAttribute("height", "1080");
 });
