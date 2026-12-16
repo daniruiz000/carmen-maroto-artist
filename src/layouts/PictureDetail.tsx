@@ -4,6 +4,16 @@ import { Picture, picturesArray, catalogueCode } from "../data/data";
 
 const DetailContent = ({ picture, index }: { picture: Picture; index: number; }) => {
   const [image, setImage] = useState(0);
+  const [copyStatus, setCopyStatus] = useState("");
+  const code = catalogueCode(picture.id);
+  const copyCode = async (): Promise<void> => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopyStatus("Código copiado.");
+    } catch {
+      setCopyStatus("Puedes seleccionar y copiar el código.");
+    }
+  };
   const zoom = useRef<HTMLDialogElement>(null);
   const enlarge = useRef<HTMLButtonElement>(null);
   const previous = picturesArray[(index - 1 + picturesArray.length) % picturesArray.length];
@@ -23,8 +33,13 @@ const DetailContent = ({ picture, index }: { picture: Picture; index: number; })
           </div>}
         </figure>
         <div className="detail__info">
-          <p className="eyebrow"><span aria-hidden="true" /> Obra {catalogueCode(picture.id)}</p>
+          <p className="eyebrow"><span aria-hidden="true" /> Obra</p>
           <h1>{picture.explain.replace(/\.$/, "")}</h1>
+          <div className="detail__code">
+            <code className="work-code"><span className="visually-hidden">Código de obra: </span>{code}</code>
+            <button type="button" className="copy-code" onClick={() => { void copyCode(); }}>Copiar código</button>
+            <span className="copy-status" role="status">{copyStatus}</span>
+          </div>
           <p className="detail__artist">Carmen Maroto</p>
           <Link to="/contact" className="button button--outline">Consultar por esta obra <span aria-hidden="true">↗</span></Link>
         </div>
