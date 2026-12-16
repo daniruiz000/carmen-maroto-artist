@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "catalog:sync": "node -e \"require('node:fs').copyFileSync('public/galeria-obras/catalogo.json', 'src/data/catalogo.json')\"",
+    "prestart": "npm run catalog:sync --silent",
+    "prebuild": "npm run catalog:sync --silent",
+    "pretest": "npm run catalog:sync --silent",
     "start": "SET PORT=4000 && react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test --watchAll",

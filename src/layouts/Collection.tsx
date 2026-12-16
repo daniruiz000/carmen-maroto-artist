@@ -17,21 +17,22 @@ const Collection = () => {
             document.getElementById("coleccion")?.scrollIntoView();
           }}>Explorar la colección <span aria-hidden="true">↓</span></a>
         </div>
-        <figure className="hero__art">
+        {featured && <figure className="hero__art">
           <Link className="hero__frame" to={`/picture-detail/${featured.id}`} aria-label={`Ver obra destacada: ${featured.explain}`}>
             <img src={featured.img[0]} alt={featured.explain} width="1164" height="1164" loading="eager" />
           </Link>
           <figcaption className="caption"><span>Obra destacada</span><em>{featured.explain}</em></figcaption>
-        </figure>
+        </figure>}
       </section>
       <section id="coleccion" tabIndex={-1} className="shell gallery" aria-labelledby="collection-title">
         <div className="section-head">
           <div><p className="eyebrow"><span aria-hidden="true" /> Obra seleccionada</p><h2 id="collection-title">Colección</h2></div>
           <p className="micro">{picturesArray.length} obras</p>
         </div>
+        {!picturesArray.length && <p>No hay obras disponibles en este momento.</p>}
         <div className="gallery__grid">
           {picturesArray.map((picture, position) => (
-            <article key={picture.id} className={`art-card${position < 4 ? " art-card--large" : ""}`}>
+            <article key={picture.id} className={`art-card${position < 4 ? " art-card--large" : ""}${picture.imported ? " art-card--imported" : ""}`}>
               <Link to={`/picture-detail/${picture.id}`} className="art-card__link">
                 <div className="art-card__image"><img src={picture.img[0]} alt="" loading="lazy" decoding="async" /></div>
                 <div className="art-card__caption">

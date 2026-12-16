@@ -21,3 +21,6 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Generated from the canonical public gallery manifest
+/src/data/catalogo.json

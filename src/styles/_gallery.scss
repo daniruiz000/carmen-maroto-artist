@@ -63,7 +63,7 @@ main:focus, .gallery:focus { outline: none; }
 .art-card__link { display: block; }
 .art-card__image { background: var(--mat); aspect-ratio: 1; overflow: hidden; }
 .art-card__image img { width: 100%; height: 100%; object-fit: contain; transition: transform .33s ease; }
-.art-card__link:hover img { transform: scale(1.025); }
+.art-card:not(.art-card--imported) .art-card__link:hover img { transform: scale(1.025); }
 .art-card__caption { min-height: 4.25rem; display: grid; grid-template-columns: auto 1fr auto; gap: .75rem; align-items: baseline; padding-block: .9rem; border-bottom: 1px solid var(--line); }
 .art-card__caption h3 { font-size: clamp(1rem, 2vw, 1.35rem); line-height: 1.2; }
 .art-card__arrow { color: var(--accent); }

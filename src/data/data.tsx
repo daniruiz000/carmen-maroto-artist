@@ -1,3 +1,4 @@
+import manifest from "./catalogo.json";
 import cuadro1 from "../assets/img/cuadros/cuadro1.jpg";
 import cuadro0 from "../assets/img/cuadros/cuadro0.jpg";
 import cuadro2 from "../assets/img/cuadros/cuadro2.jpg";
@@ -16,9 +17,10 @@ export interface Picture {
   img: string[];
   explain: string;
   alt: string;
+  imported?: boolean;
 }
 
-export const picturesArray: Picture[] = [
+const originals: Picture[] = [
   {
     id: 0,
     title: "'0'",
@@ -89,4 +91,54 @@ export const picturesArray: Picture[] = [
     explain: "Clau en Rosa.",
     alt: "Picture 9",
   },
+];
+
+interface CatalogueWork {
+  id: number;
+  title: string;
+  asset: string;
+  digest: string;
+  status?: string;
+}
+
+interface Catalogue {
+  version: number;
+  hidden: number[];
+  works: CatalogueWork[];
+}
+
+const catalogue: Catalogue = manifest;
+if (catalogue.version !== 1) throw new Error("Unsupported gallery catalogue version");
+
+export const catalogueCode = (id: number) => "CM-" + String(id + 1).padStart(3, "0");
+
+const hidden = new Set(catalogue.hidden);
+const seen = new Set(originals.map(({ id }) => id));
+const imported: Picture[] = [];
+for (const work of catalogue.works) {
+  if (
+    !Number.isSafeInteger(work.id) ||
+    work.id < originals.length ||
+    seen.has(work.id) ||
+    hidden.has(work.id) ||
+    (work.status !== undefined && work.status !== "published") ||
+    typeof work.title !== "string" ||
+    !work.title.trim() ||
+    !/^galeria-obras\/[a-f0-9]{64}\.webp$/.test(work.asset)
+  ) continue;
+  seen.add(work.id);
+  const title = work.title.trim();
+  imported.push({
+    id: work.id,
+    title,
+    explain: title,
+    alt: title,
+    img: [(process.env.PUBLIC_URL || "") + "/" + work.asset],
+    imported: true,
+  });
+}
+
+export const picturesArray = [
+  ...originals.filter(({ id }) => !hidden.has(id)),
+  ...imported.sort((a, b) => a.id - b.id),
 ];

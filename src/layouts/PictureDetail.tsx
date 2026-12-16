@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { Picture, picturesArray } from "../data/data";
+import { Picture, picturesArray, catalogueCode } from "../data/data";
 
 const DetailContent = ({ picture, index }: { picture: Picture; index: number; }) => {
   const [image, setImage] = useState(0);
@@ -23,17 +23,17 @@ const DetailContent = ({ picture, index }: { picture: Picture; index: number; })
           </div>}
         </figure>
         <div className="detail__info">
-          <p className="eyebrow"><span aria-hidden="true" /> Obra {String(index + 1).padStart(2, "0")}</p>
+          <p className="eyebrow"><span aria-hidden="true" /> Obra {catalogueCode(picture.id)}</p>
           <h1>{picture.explain.replace(/\.$/, "")}</h1>
           <p className="detail__artist">Carmen Maroto</p>
           <Link to="/contact" className="button button--outline">Consultar por esta obra <span aria-hidden="true">↗</span></Link>
         </div>
       </div>
-      <nav className="detail-nav" aria-label="Navegar por las obras">
+      {picturesArray.length > 1 && <nav className="detail-nav" aria-label="Navegar por las obras">
         <Link to={`/picture-detail/${previous.id}`}><span aria-hidden="true">←</span> Obra anterior</Link>
         <span className="micro">{index + 1} / {picturesArray.length}</span>
         <Link to={`/picture-detail/${next.id}`}>Obra siguiente <span aria-hidden="true">→</span></Link>
-      </nav>
+      </nav>}
       <dialog ref={zoom} className="zoom-dialog" aria-label="Obra ampliada" onClose={() => { enlarge.current?.focus(); }} onClick={(event) => {
         if (event.target === event.currentTarget) zoom.current?.close();
       }}>
