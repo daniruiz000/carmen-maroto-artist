@@ -118,7 +118,14 @@ const imported: Picture[] = [];
 for (const work of catalogue.works) {
   if (!Number.isSafeInteger(work.id) || work.id < originals.length || seen.has(work.id) || hidden.has(work.id) || (work.status !== undefined && work.status !== "published") || typeof work.title !== "string" || !work.title.trim() || !/^galeria-obras\/[a-f0-9]{64}\.webp$/.test(work.asset)) continue;
   seen.add(work.id);
-  const title = work.title.trim().replace(new RegExp("\\p{L}", "u"), (letter) => letter.toLocaleUpperCase("es"));
+  const titleLetters = Array.from(work.title.trim());
+  const initialIndex = titleLetters.findIndex(
+    (letter) => letter.toLocaleLowerCase("es") !== letter.toLocaleUpperCase("es"),
+  );
+  if (initialIndex !== -1) {
+    titleLetters[initialIndex] = titleLetters[initialIndex].toLocaleUpperCase("es");
+  }
+  const title = titleLetters.join("");
   imported.push({
     id: work.id,
     title,
