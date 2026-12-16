@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { catalogueCode, picturesArray } from "../data/data";
+import { picturesArray } from "../data/data";
 
 const Collection = () => {
   const featured = picturesArray[0];
@@ -36,10 +36,8 @@ const Collection = () => {
               <Link to={`/picture-detail/${picture.id}`} className="art-card__link">
                 <div className="art-card__image"><img src={picture.img[0]} alt="" loading="lazy" decoding="async" /></div>
                 <div className="art-card__caption">
-                  <div className="art-card__label">
-                    <h3>{picture.explain}</h3>
-                    <span className="work-code">{catalogueCode(picture.id)}</span>
-                  </div>
+                  <span className="micro">{String(picture.id + 1).padStart(2, "0")}</span>
+                  <h3>{picture.explain}</h3>
                   <span className="art-card__arrow" aria-hidden="true">↗</span>
                 </div>
               </Link>

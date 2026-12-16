@@ -11,7 +11,7 @@ test("shows all ten original works and opens a deep link", async () => {
   render(<App />);
   expect(screen.getByRole("heading", { name: /Carmen Maroto/i })).toBeVisible();
   expect(screen.getAllByRole("article")).toHaveLength(10);
-  fireEvent.click(screen.getByRole("link", { name: /El caos ordenado[.\s]+CM-002/i }));
+  fireEvent.click(screen.getByRole("link", { name: /02 El caos ordenado/i }));
   expect(await screen.findByRole("heading", { name: "El caos ordenado" })).toBeVisible();
   expect(window.location.hash).toBe("#/picture-detail/1");
 });
