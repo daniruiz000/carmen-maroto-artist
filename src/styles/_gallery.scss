@@ -138,3 +138,8 @@ main:focus, .gallery:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+.art-card__subtitle { grid-column: 1 / -1; margin: .25rem 0 0; max-width: 48ch; font-size: clamp(.85rem, 1.3vw, 1rem); line-height: 1.55; }
+.detail__description { max-width: 42ch; }
+.detail__description h2 { margin: 0 0 .45rem; }
+.detail__description p { margin: 0; line-height: 1.65; }

@@ -26,6 +26,10 @@ const DetailContent = ({ picture, index }: { picture: Picture; index: number; })
           <p className="eyebrow"><span aria-hidden="true" /> Obra {picture.code}</p>
           <h1>{picture.explain.replace(/\.$/, "")}</h1>
           <p className="detail__artist">Carmen Maroto</p>
+          {picture.description && <section className="detail__description" aria-labelledby="about-artwork">
+            <h2 className="micro" id="about-artwork">Sobre la obra</h2>
+            <p>{picture.description}</p>
+          </section>}
           <Link to="/contact" className="button button--outline">Consultar por esta obra <span aria-hidden="true">↗</span></Link>
         </div>
       </div>

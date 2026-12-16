@@ -18,7 +18,8 @@
       "explain": "Exploración de luz en Primavera.",
       "alt": "Picture 0",
       "framing": "cover",
-      "status": "published"
+      "status": "published",
+      "description": "Tiene la alegría tranquila de volver a abrir las ventanas después del invierno. De pronto apetece quedarse un rato más donde da el sol."
     },
     {
       "id": 1,
@@ -30,7 +31,8 @@
       "explain": "El caos ordenado.",
       "alt": "Picture 1",
       "framing": "cover",
-      "status": "published"
+      "status": "published",
+      "description": "Al principio cuesta saber dónde mirar. Después, el desorden se vuelve familiar, como el ruido de muchas conversaciones en una casa donde te sientes a gusto."
     },
     {
       "id": 2,
@@ -42,7 +44,8 @@
       "explain": "La fragilidad de la existencia.",
       "alt": "Picture 2",
       "framing": "cover",
-      "status": "published"
+      "status": "published",
+      "description": "Da un poco de vértigo: el equilibrio parece a punto de romperse y, aun así, se sostiene. Cuesta apartar la vista por si algo cambia."
     },
     {
       "id": 3,
@@ -54,7 +57,8 @@
       "explain": "Un viaje al abismo de la textura.",
       "alt": "Picture 3",
       "framing": "cover",
-      "status": "published"
+      "status": "published",
+      "description": "Mirarlo de cerca da la impresión de asomarse a un lugar sin saber qué hay al fondo. Inquieta un poco y, aun así, dan ganas de acercarse."
     },
     {
       "id": 4,
@@ -66,7 +70,8 @@
       "explain": "El susurro silencioso.",
       "alt": "Picture 4",
       "framing": "cover",
-      "status": "published"
+      "status": "published",
+      "description": "Tiene la intimidad de una habitación cuando acaba de irse todo el mundo. Al principio se nota la ausencia; al rato, el silencio hace compañía."
     },
     {
       "id": 5,
@@ -78,7 +83,8 @@
       "explain": "La danza efímera.",
       "alt": "Picture 5",
       "framing": "cover",
-      "status": "published"
+      "status": "published",
+      "description": "Queda la ligereza de un baile improvisado. Los trazos se encuentran y se sueltan como dos personas que, por un momento, aciertan el paso sin pensarlo."
     },
     {
       "id": 6,
@@ -90,7 +96,8 @@
       "explain": "Espejo de abstracción.",
       "alt": "Picture 6",
       "framing": "cover",
-      "status": "published"
+      "status": "published",
+      "description": "Invita a quedarse quieto delante, como cuando uno mira por la ventana sin fijarse en nada. Al cabo de un rato, la mirada acaba volviendo hacia dentro."
     },
     {
       "id": 7,
@@ -102,7 +109,8 @@
       "explain": "El eco de la mente.",
       "alt": "Picture 7",
       "framing": "cover",
-      "status": "published"
+      "status": "published",
+      "description": "Así vuelve a veces un recuerdo: primero se siente, luego se reconoce. Cuando intentas precisar qué pasó, te das cuenta de que lo que recuerdas es cómo te dejó."
     },
     {
       "id": 8,
@@ -114,7 +122,8 @@
       "explain": "La sinfonía de las pinceladas y las sombras.",
       "alt": "Picture 8",
       "framing": "cover",
-      "status": "published"
+      "status": "published",
+      "description": "La mirada se demora en el espacio entre dos líneas, como en la pausa de una canción conocida. Por un instante, lo que aún no ha sonado es lo que más se siente."
     },
     {
       "id": 9,
@@ -126,7 +135,8 @@
       "explain": "Clau en Rosa.",
       "alt": "Picture 9",
       "framing": "cover",
-      "status": "published"
+      "status": "published",
+      "description": "Hay una ternura que se deja ver poco a poco. Debajo queda la aspereza de los días difíciles, como cuando un recuerdo querido todavía escuece un poco."
     },
     {
       "id": 10,
@@ -137,7 +147,8 @@
       ],
       "digest": "528380e84032eb9d6b07da31f228e3b0630afd2607f1797abb5a3e784d0e8838",
       "framing": "contain",
-      "status": "published"
+      "status": "published",
+      "description": "Tiene la extrañeza de llegar a un sitio nuevo llevando todavía el anterior encima. Durante un tiempo, casi sin darte cuenta, vives un poco en los dos."
     },
     {
       "id": 11,
@@ -148,7 +159,8 @@
       ],
       "digest": "77a9101adade73311368a9e1d5f04049c87a6972f626f7c568cde43cfd467389",
       "framing": "contain",
-      "status": "published"
+      "status": "published",
+      "description": "Deja la calma que llega después de una crecida. Cuando el agua baja, vuelves a reconocer el terreno, aunque el cauce ya no pasa por el mismo sitio."
     },
     {
       "id": 12,
@@ -159,7 +171,8 @@
       ],
       "digest": "f338ecedecb93a86f706eb08b0f96df91a621dfe50c4022a3ab8d3d1f34eb648",
       "framing": "contain",
-      "status": "published"
+      "status": "published",
+      "description": "Por momentos parece que vas a reconocer una letra o una figura. Cuando se te escapa, queda esa duda tan familiar: si estaba ahí o la pusiste tú."
     }
   ]
 }

@@ -6,6 +6,7 @@ export interface Picture {
   title: string;
   img: string[];
   explain: string;
+  description?: string;
   alt: string;
   contain: boolean;
 }
@@ -16,6 +17,7 @@ interface CatalogueWork {
   title: string;
   images: string[];
   explain?: string;
+  description?: string;
   alt?: string;
   framing: string;
   status: string;
@@ -53,6 +55,7 @@ export const picturesArray: Picture[] = catalogue.works
       title,
       img: work.images.map((asset) => assetBase + "/" + asset),
       explain: work.explain ?? title,
+      description: work.description?.trim(),
       alt: work.alt ?? title,
       contain: work.framing === "contain",
     };
