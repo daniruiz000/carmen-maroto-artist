@@ -1,20 +1,24 @@
+import { Link } from "react-router-dom";
 import fotoSobreMi from "../assets/img/cuadros/fotoSobreMi.jpg";
-import fotopie from "../assets/img/cuadros/DSC00081.jpg";
-const AboutMe = (): React.JSX.Element => {
-  return (
-    <div className="aboutMe">
-      <p className="aboutMe__title">¡Entusiastas del arte abstracto!</p>
+import fotoDetalle from "../assets/img/cuadros/DSC00081.jpg";
 
-      <div className="aboutMe__div">
-        <p className="aboutMe__text">Mi viaje artístico comenzó con la asistencia a talleres locales, donde asimilé los conocimientos fundamentales. A lo largo de estos años he ido explorando de manera autodidacta, sumergiéndome en la lectura de libros y la observación de videos creados por expertos en la materia para perfeccionar mis técnicas de pintura.</p>
-        <img src={fotoSobreMi} className="aboutMe__img" />
+const AboutMe = () => (
+  <div className="shell artist">
+    <section className="artist__intro">
+      <div>
+        <p className="eyebrow"><span aria-hidden="true" /> La artista</p>
+        <h1>Carmen <em>Maroto</em></h1>
+        <p className="standfirst">Mi viaje artístico comenzó en talleres locales, donde aprendí las bases de la pintura.</p>
+        <p>Con los años he seguido explorando de forma autodidacta. Los libros y los vídeos de otros artistas me han acompañado mientras experimentaba y desarrollaba mi técnica.</p>
+        <Link to="/" className="button button--outline">Ver la colección <span aria-hidden="true">↗</span></Link>
       </div>
-      <div className="aboutMe__div">
-        <p className="aboutMe__text">En este espacio virtual, comparto con vosotros una selección de mis obras. Espero sinceramente que disfruteis de estas creaciones tanto como yo he disfrutado al darles vida. ¡Bienvenidos a mi mundo creativo!</p>
-        <img src={fotopie} className="aboutMe__img" />
-      </div>
-    </div>
-  );
-};
+      <figure><img src={fotoSobreMi} alt="Fotografía de la sección sobre Carmen Maroto" decoding="async" /><figcaption className="caption"><span>Carmen Maroto</span><em>La artista</em></figcaption></figure>
+    </section>
+    <section className="artist__statement">
+      <img src={fotoDetalle} alt="" loading="lazy" decoding="async" />
+      <div><p className="eyebrow"><span aria-hidden="true" /> Sobre esta galería</p><h2>Una selección personal</h2><p>Aquí comparto algunas de mis obras. Espero que disfrutéis al mirarlas tanto como yo he disfrutado pintándolas.</p></div>
+    </section>
+  </div>
+);
 
 export default AboutMe;
