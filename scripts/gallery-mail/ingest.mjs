@@ -1,0 +1,103 @@
+import { createHash } from 'node:crypto';
+import sharp from 'sharp';
+
+const SENDER = 'carmen0maroto@gmail.com';
+const hex = /^[a-f0-9]{64}$/;
+export const blank = () => ({ version: 1, nextId: 11, processed: [], hidden: [], works: [] });
+const reject = code => { throw Object.assign(new Error(code), { code }); };
+const sha = value => createHash('sha256').update(value).digest('hex');
+const name = (header, expected) => String(header.name ?? '').toLowerCase() === expected;
+const commandRE = /^(a(?:ñ|n)adir|retirar)\s*:\s*(.+)$/iu;
+
+export function verifyHeaders(headers) {
+  if (!Array.isArray(headers)) reject('cabeceras-invalidas');
+  const from = headers.filter(h => name(h, 'from'));
+  if (from.length !== 1) reject('remitente-no-verificado');
+  const mailbox = /^\s*(?:"(?:[^"\\]|\\.)*"|[^<>,\r\n]+)?\s*<\s*([^<>\s]+)\s*>\s*$/.exec(String(from[0].value))?.[1] ?? String(from[0].value).trim();
+  if (mailbox.toLowerCase() !== SENDER) reject('remitente-no-verificado');
+
+  // Never rely on From alone or on arbitrary later Authentication-Results.
+  // Gmail adds the first result for its actual external MX handoff.
+  const inbound = headers.findIndex(h => name(h, 'received') && /\bby mx\.google\.com\b/i.test(h.value));
+  if (inbound < 0) reject('autenticacion-gmail-ausente');
+  const nearest = headers.slice(inbound + 1).find(h => name(h, 'authentication-results'));
+  const auth = String(nearest?.value ?? '');
+  if (!/^\s*mx\.google\.com\s*;/i.test(auth) ||
+      !/;\s*dkim\s*=\s*pass\b[^;]*\bheader\.(?:i|d)\s*=\s*"?@?gmail\.com(?=[\s;"(]|$)/i.test(auth) ||
+      !/;\s*dmarc\s*=\s*pass\b[^;]*\bheader\.from\s*=\s*"?gmail\.com(?=[\s;"(]|$)/i.test(auth)) reject('autenticacion-gmail-no-valida');
+  const subjects = headers.filter(h => name(h, 'subject'));
+  if (subjects.length !== 1) reject('asunto-no-valido');
+  const subject = String(subjects[0].value).normalize('NFC').trim();
+  if (/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/u.test(subject)) reject('asunto-no-valido');
+  const m = commandRE.exec(subject);
+  if (!m) reject('orden-no-reconocida');
+  const value = m[2].trim();
+  if (m[1].toLowerCase() === 'retirar') {
+    if (!/^CM-\d{3,5}$/i.test(value)) reject('codigo-no-valido');
+    const id = Number(value.slice(3)) - 1;
+    if (id < 0) reject('codigo-no-valido');
+    return { type: 'remove', id };
+  }
+  if (!value || Array.from(value).length > 100 || /[<>@]/u.test(value) || /https?:|www\.|(?:\+?\d[\s.-]*){8,}/iu.test(value)) reject('titulo-no-valido');
+  return { type: 'add', title: value };
+}
+
+export function parseCatalog(cat) {
+  if (!cat || cat.version !== 1 || !Number.isInteger(cat.nextId) || cat.nextId < 11 || cat.nextId > 100000 ||
+    !Array.isArray(cat.works) || !Array.isArray(cat.hidden) || !Array.isArray(cat.processed) ||
+    !cat.processed.every(x => hex.test(x))) reject('catalogo-no-valido');
+  const seen = new Set();
+  for (const w of cat.works) {
+    if (!w || !Number.isInteger(w.id) || w.id < 10 || w.id >= cat.nextId - 1 || typeof w.title !== 'string' ||
+      !w.title || w.title.length > 200 || !hex.test(w.digest) || w.asset !== `galeria-obras/${w.digest}.webp` || seen.has(w.id)) reject('catalogo-no-valido');
+    seen.add(w.id);
+  }
+  if (!cat.hidden.every(x => Number.isInteger(x) && x >= 0 && (x < 10 || seen.has(x)))) reject('catalogo-no-valido');
+  return structuredClone(cat);
+}
+
+export async function normalizeImage(bytes) {
+  if (!Buffer.isBuffer(bytes) || !bytes.length || bytes.length > 18 * 1024 * 1024) reject('adjunto-tamano');
+  let pipeline;
+  try {
+    pipeline = sharp(bytes, { limitInputPixels: 40_000_000, failOn: 'warning' });
+    const data = await pipeline.metadata();
+    if (!['jpeg', 'png', 'webp'].includes(data.format) || (data.pages ?? 1) !== 1 ||
+        !data.width || !data.height || data.width * data.height > 40_000_000) reject('adjunto-formato');
+    return await pipeline.rotate().resize({ width: 1800, height: 1800, fit: 'inside', withoutEnlargement: true })
+      .toColorspace('srgb').webp({ quality: 87, effort: 5 }).toBuffer();
+  } catch (error) {
+    if (error.code === 'adjunto-formato') throw error;
+    reject('adjunto-imagen-no-valida');
+  }
+}
+
+export const codeOf = id => `CM-${String(id + 1).padStart(3, '0')}`;
+
+export async function prepareUpdate({ catalogue, messageId, headers, image = null }) {
+  const cat = parseCatalog(catalogue);
+  if (typeof messageId !== 'string' || !/^[a-f0-9]{8,64}$/i.test(messageId)) reject('identificador-no-valido');
+  const cmd = verifyHeaders(headers);
+  const event = sha(`gmail:${messageId.toLowerCase()}`);
+  const result = (changed, code, asset, imageBytes) => ({ changed, code, catalogue: cat, asset, imageBytes });
+  if (cat.processed.includes(event)) return result(false, 'mensaje-ya-procesado');
+  if (cmd.type === 'remove') {
+    if (image) reject('retirar-no-admite-adjunto');
+    if (cmd.id >= 10 && !cat.works.some(x => x.id === cmd.id)) reject('obra-no-encontrada');
+    if (cat.hidden.includes(cmd.id)) return result(false, 'obra-ya-retirada');
+    cat.hidden.push(cmd.id);
+    cat.processed.push(event);
+    return result(true, codeOf(cmd.id));
+  }
+  if (!image) reject('falta-foto');
+  const imageBytes = await normalizeImage(image);
+  const digest = sha(imageBytes);
+  if (cat.works.some(x => x.digest === digest)) return result(false, 'foto-ya-registrada');
+  const id = cat.nextId - 1;
+  if (cat.nextId > 99999) reject('catalogo-completo');
+  const asset = `galeria-obras/${digest}.webp`;
+  cat.nextId++;
+  cat.works.push({ id, title: cmd.title, asset, digest });
+  cat.processed.push(event);
+  return result(true, codeOf(id), asset, imageBytes);
+}

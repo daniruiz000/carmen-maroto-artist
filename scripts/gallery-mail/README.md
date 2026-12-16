@@ -1,0 +1,41 @@
+# Gestión de la galería por correo
+
+La galería estática mantiene las diez obras originales y las combina con
+`public/galeria-obras/catalogo.json`. Para una selección pequeña no hace falta
+exponer un panel público de administración ni abrir otro buzón: un evento de Gmail
+de la cuenta receptora invoca el procesador y un solo commit de catálogo/imagen
+hace que el Render existente publique la nueva versión.
+
+## Uso
+
+- `Añadir: Título del cuadro` en el asunto y **una** foto JPG, PNG o WebP adjunta.
+- `Retirar: CM-011` en el asunto, sin adjuntos. El código aparece en la ficha.
+- Enviar desde el correo público autorizado de Carmen a la cuenta receptora
+  acordada. El sistema ignora el texto del mensaje, firmas y enlaces.
+- No hay aprobación manual para mensajes que cumplen todas las reglas. Un correo
+  que no se autentica o cuyo contenido no es válido no cambia la web.
+- Retirar oculta la ficha y conserva el registro y la imagen para poder recuperarla.
+  No es un borrado permanente: una imagen ya publicada puede seguir siendo
+  accesible por su URL o historial.
+
+## Contrato del procesador
+
+`extract-mime.py` recibe un JSON por stdin con `raw` (Gmail API raw),
+`messageId` y `catalogue`; filtra las cabeceras, ignora el cuerpo y devuelve el
+JSON para `cli.mjs`. Este exige remitente exacto y cabecera de autenticación
+de Gmail con DKIM y DMARC verificados. Reencuadra dentro de un límite de tamaño sin
+recortar, conserva las proporciones, corrige orientación y elimina metadatos de
+la imagen. El resultado contiene el catálogo propuesto y, en un alta, el WebP.
+No hay efectos de red, escritura del buzón ni despliegue en el procesador.
+
+La integración actualiza únicamente `public/galeria-obras/catalogo.json` y, al
+añadir, `public/galeria-obras/<digest>.webp` en un mismo commit no forzado.
+Ni el correo, ni credenciales, ni el identificador de Gmail se guardan en Git.
+Si otro cambio avanza la rama, cargar de nuevo el catálogo y procesar de nuevo
+antes de hacer fast-forward. El webhook de Gmail debe usar un filtro de remitente
+y comandos exactos, y no reemplaza la comprobación de autenticación.
+
+Pruebas: `npm ci --ignore-scripts && npm test` desde esta carpeta. No se
+necesitan mensajes reales para las pruebas sintéticas. Para verificar el
+circuito real completo se necesita al menos un correo de prueba del remitente
+autorizado.
