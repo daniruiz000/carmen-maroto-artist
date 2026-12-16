@@ -3,7 +3,7 @@ import sharp from 'sharp';
 
 const SENDER = 'carmen0maroto@gmail.com';
 const hex = /^[a-f0-9]{64}$/;
-export const blank = () => ({ version: 1, nextId: 11, processed: [], hidden: [], works: [] });
+export const blank = () => ({ version: 2, nextId: 1, processed: [], works: [] });
 const reject = code => { throw Object.assign(new Error(code), { code }); };
 const sha = value => createHash('sha256').update(value).digest('hex');
 const name = (header, expected) => String(header.name ?? '').toLowerCase() === expected;
@@ -42,17 +42,36 @@ export function verifyHeaders(headers) {
   return { type: 'add', title: value };
 }
 
+const originalAsset = /^galeria-obras\/originales\/cuadro\d+\.jpg$/;
+
 export function parseCatalog(cat) {
-  if (!cat || cat.version !== 1 || !Number.isInteger(cat.nextId) || cat.nextId < 11 || cat.nextId > 100000 ||
-    !Array.isArray(cat.works) || !Array.isArray(cat.hidden) || !Array.isArray(cat.processed) ||
-    !cat.processed.every(x => hex.test(x))) reject('catalogo-no-valido');
+  if (!cat || ![1, 2].includes(cat.version) || !Number.isInteger(cat.nextId) ||
+      cat.nextId < (cat.version === 1 ? 11 : 1) || cat.nextId > 100000 ||
+      !Array.isArray(cat.works) || !Array.isArray(cat.processed) ||
+      !cat.processed.every(x => typeof x === 'string' && hex.test(x))) reject('catalogo-no-valido');
+
   const seen = new Set();
   for (const w of cat.works) {
-    if (!w || !Number.isInteger(w.id) || w.id < 10 || w.id >= cat.nextId - 1 || typeof w.title !== 'string' ||
-      !w.title || w.title.length > 200 || !hex.test(w.digest) || w.asset !== `galeria-obras/${w.digest}.webp` || seen.has(w.id)) reject('catalogo-no-valido');
+    if (!w || !Number.isInteger(w.id) || w.id < (cat.version === 1 ? 10 : 0) ||
+        w.id >= cat.nextId - 1 || typeof w.title !== 'string' || !w.title.trim() ||
+        w.title.length > 200 || seen.has(w.id)) reject('catalogo-no-valido');
+    if (cat.version === 1) {
+      if (typeof w.digest !== 'string' || !hex.test(w.digest) ||
+          w.asset !== `galeria-obras/${w.digest}.webp`) reject('catalogo-no-valido');
+    } else {
+      if (w.code !== codeOf(w.id) || !['published', 'retired'].includes(w.status) ||
+          !['cover', 'contain'].includes(w.framing) || !Array.isArray(w.images) ||
+          !w.images.length || (w.explain !== undefined && typeof w.explain !== 'string') ||
+          (w.alt !== undefined && typeof w.alt !== 'string')) reject('catalogo-no-valido');
+      if (w.digest === undefined) {
+        if (!w.images.every(asset => typeof asset === 'string' && originalAsset.test(asset))) reject('catalogo-no-valido');
+      } else if (typeof w.digest !== 'string' || !hex.test(w.digest) || w.images.length !== 1 ||
+                 w.images[0] !== `galeria-obras/${w.digest}.webp`) reject('catalogo-no-valido');
+    }
     seen.add(w.id);
   }
-  if (!cat.hidden.every(x => Number.isInteger(x) && x >= 0 && (x < 10 || seen.has(x)))) reject('catalogo-no-valido');
+  if (cat.version === 1 && (!Array.isArray(cat.hidden) ||
+      !cat.hidden.every(x => Number.isInteger(x) && x >= 0 && (x < 10 || seen.has(x))))) reject('catalogo-no-valido');
   return structuredClone(cat);
 }
 
@@ -83,9 +102,16 @@ export async function prepareUpdate({ catalogue, messageId, headers, image = nul
   if (cat.processed.includes(event)) return result(false, 'mensaje-ya-procesado');
   if (cmd.type === 'remove') {
     if (image) reject('retirar-no-admite-adjunto');
-    if (cmd.id >= 10 && !cat.works.some(x => x.id === cmd.id)) reject('obra-no-encontrada');
-    if (cat.hidden.includes(cmd.id)) return result(false, 'obra-ya-retirada');
-    cat.hidden.push(cmd.id);
+    const work = cat.works.find(x => x.id === cmd.id);
+    if (cat.version === 1) {
+      if (cmd.id >= 10 && !work) reject('obra-no-encontrada');
+      if (cat.hidden.includes(cmd.id)) return result(false, 'obra-ya-retirada');
+      cat.hidden.push(cmd.id);
+    } else {
+      if (!work) reject('obra-no-encontrada');
+      if (work.status === 'retired') return result(false, 'obra-ya-retirada');
+      work.status = 'retired';
+    }
     cat.processed.push(event);
     return result(true, codeOf(cmd.id));
   }
@@ -97,7 +123,9 @@ export async function prepareUpdate({ catalogue, messageId, headers, image = nul
   if (cat.nextId > 99999) reject('catalogo-completo');
   const asset = `galeria-obras/${digest}.webp`;
   cat.nextId++;
-  cat.works.push({ id, title: cmd.title, asset, digest });
+  cat.works.push(cat.version === 1
+    ? { id, title: cmd.title, asset, digest }
+    : { id, code: codeOf(id), title: cmd.title, images: [asset], digest, framing: 'contain', status: 'published' });
   cat.processed.push(event);
   return result(true, codeOf(id), asset, imageBytes);
 }

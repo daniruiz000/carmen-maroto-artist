@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { Picture, picturesArray, catalogueCode } from "../data/data";
+import { Picture, picturesArray } from "../data/data";
 
 const DetailContent = ({ picture, index }: { picture: Picture; index: number; }) => {
   const [image, setImage] = useState(0);
@@ -23,7 +23,7 @@ const DetailContent = ({ picture, index }: { picture: Picture; index: number; })
           </div>}
         </figure>
         <div className="detail__info">
-          <p className="eyebrow"><span aria-hidden="true" /> Obra {catalogueCode(picture.id)}</p>
+          <p className="eyebrow"><span aria-hidden="true" /> Obra {picture.code}</p>
           <h1>{picture.explain.replace(/\.$/, "")}</h1>
           <p className="detail__artist">Carmen Maroto</p>
           <Link to="/contact" className="button button--outline">Consultar por esta obra <span aria-hidden="true">↗</span></Link>

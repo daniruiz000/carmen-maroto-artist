@@ -32,7 +32,7 @@ const Collection = () => {
         {!picturesArray.length && <p>No hay obras disponibles en este momento.</p>}
         <div className="gallery__grid">
           {picturesArray.map((picture, position) => (
-            <article key={picture.id} className={`art-card${position < 4 ? " art-card--large" : ""}${picture.imported ? " art-card--imported" : ""}`}>
+            <article key={picture.id} className={`art-card${position < 4 ? " art-card--large" : ""}${picture.contain ? " art-card--imported" : ""}`}>
               <Link to={`/picture-detail/${picture.id}`} className="art-card__link">
                 <div className="art-card__image"><img src={picture.img[0]} alt="" loading="lazy" decoding="async" /></div>
                 <div className="art-card__caption">

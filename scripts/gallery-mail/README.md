@@ -1,7 +1,8 @@
 # Gestión de la galería por correo
 
-La galería estática mantiene las diez obras originales y las combina con
-`public/galeria-obras/catalogo.json`. Para una selección pequeña no hace falta
+Todas las obras viven en el mismo array `works` de
+`public/galeria-obras/catalogo.json`, con identificador, código, imágenes y estado.
+Las obras originales y las que llegan por correo se retiran del mismo modo. Para una selección pequeña no hace falta
 exponer un panel público de administración ni abrir otro buzón: un evento de Gmail
 de la cuenta receptora invoca el procesador y un solo commit de catálogo/imagen
 hace que el Render existente publique la nueva versión.
@@ -39,3 +40,5 @@ Pruebas: `npm ci --ignore-scripts && npm test` desde esta carpeta. No se
 necesitan mensajes reales para las pruebas sintéticas. Para verificar el
 circuito real completo se necesita al menos un correo de prueba del remitente
 autorizado.
+
+Durante el despliegue el procesador admite catálogos v1 y v2. La galería unificada usa v2 y mantiene los códigos y los mensajes ya procesados.
