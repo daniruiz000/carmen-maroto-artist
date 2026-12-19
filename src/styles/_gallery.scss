@@ -61,7 +61,7 @@ main:focus, .gallery:focus { outline: none; }
 .art-card { min-width: 0; }
 .art-card__link { display: block; }
 .art-card__image { background: var(--mat); aspect-ratio: 1; overflow: hidden; }
-.art-card__image img { width: 100%; height: 100%; object-fit: contain; transition: transform .33s ease; }
+.art-card__image img, .art-card__image .artwork-image--canvas { width: 100%; height: 100%; object-fit: contain; transition: transform .33s ease; }
 .art-card:not(.art-card--imported) .art-card__link:hover img { transform: scale(1.025); }
 .art-card__caption { min-height: 4.25rem; display: grid; grid-template-columns: auto 1fr auto; gap: .75rem; align-items: baseline; padding-block: .9rem; border-bottom: 1px solid var(--line); }
 .art-card__caption h3 { font-size: clamp(1rem, 2vw, 1.35rem); line-height: 1.2; }
@@ -74,7 +74,7 @@ main:focus, .gallery:focus { outline: none; }
 .detail__back { margin-bottom: 1.65rem; }
 .detail__grid, .artist__intro, .artist__statement, .contact-panel { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: clamp(1.6rem, 5vw, 5rem); align-items: center; }
 .detail__frame { position: relative; width: 100%; display: block; padding: clamp(.6rem, 2vw, 1.6rem); border: 0; background: var(--mat); cursor: zoom-in; }
-.detail__frame img { max-height: 75vh; width: 100%; object-fit: contain; }
+.detail__frame img, .detail__frame .artwork-image--canvas { max-height: 75vh; width: 100%; object-fit: contain; }
 .detail__zoom { position: absolute; right: 1rem; bottom: 1rem; background: var(--paper); color: var(--ink); width: 2.7rem; height: 2.7rem; display: grid; place-items: center; border-radius: 50%; font-size: 1.25rem; }
 .detail__info { display: grid; justify-items: start; gap: 1.25rem; }
 .detail h1, .simple-page h1 { font-size: clamp(2.5rem, 5.5vw, 5.5rem); line-height: 1; }
@@ -87,7 +87,7 @@ main:focus, .gallery:focus { outline: none; }
 .detail-nav a:hover { color: var(--accent); }
 .zoom-dialog { max-width: min(95vw, 1300px); max-height: 94vh; padding: 1.15rem; border: 0; background: var(--paper); color: var(--ink); }
 .zoom-dialog::backdrop { background: #211a17df; }
-.zoom-dialog img { max-height: 85vh; width: auto; max-width: 100%; object-fit: contain; }
+.zoom-dialog img, .zoom-dialog .artwork-image--canvas { max-height: 85vh; width: auto; max-width: 100%; object-fit: contain; }
 .zoom-dialog__close { position: absolute; top: .55rem; right: .55rem; min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); font-size: 1.5rem; cursor: pointer; }
 .artist__intro, .artist__statement, .contact-panel { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
 .artist h1, .contact-panel h1 { font-size: clamp(3rem, 6.7vw, 6rem); margin-block: 1.1rem; }
@@ -143,3 +143,7 @@ main:focus, .gallery:focus { outline: none; }
 .detail__description { max-width: 42ch; }
 .detail__description h2 { margin: 0 0 .45rem; }
 .detail__description p { margin: 0; line-height: 1.65; }
+
+// Keep the original painted proportions in both the detail and enlarged view.
+.artwork-image--canvas { display: block; }
+.detail__frame .artwork-image--canvas, .zoom-dialog .artwork-image--canvas { height: auto; }

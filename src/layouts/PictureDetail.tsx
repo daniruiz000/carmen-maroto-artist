@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Picture, picturesArray } from "../data/data";
+import ArtworkImage from "../components/ArtworkImage";
 
 const DetailContent = ({ picture, index }: { picture: Picture; index: number; }) => {
   const [image, setImage] = useState(0);
@@ -15,7 +16,7 @@ const DetailContent = ({ picture, index }: { picture: Picture; index: number; })
       <div className="detail__grid">
         <figure className="detail__media">
           <button ref={enlarge} className="detail__frame" type="button" onClick={() => { zoom.current?.showModal(); }} aria-label={`Ampliar imagen de ${picture.explain}`}>
-            <img src={picture.img[image]} alt={picture.explain} />
+            <ArtworkImage src={picture.img[image]} alt={picture.explain} />
             <span className="detail__zoom" aria-hidden="true">+</span>
           </button>
           {picture.img.length > 1 && <div className="thumbs" aria-label="Vistas de la obra">
@@ -42,7 +43,7 @@ const DetailContent = ({ picture, index }: { picture: Picture; index: number; })
         if (event.target === event.currentTarget) zoom.current?.close();
       }}>
         <button type="button" className="zoom-dialog__close" onClick={() => { zoom.current?.close(); }} aria-label="Cerrar ampliación">×</button>
-        <img src={picture.img[image]} alt={picture.explain} />
+        <ArtworkImage src={picture.img[image]} alt={picture.explain} />
       </dialog>
     </div>
   );
