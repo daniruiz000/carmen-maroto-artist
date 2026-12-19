@@ -10,7 +10,8 @@
     "9eac5158c09b88a7af9b8b6b4a57ce5fc4e75b0aff8d9619f077bf6ce5da16c5",
     "d00b926e73dca4f4f3a87f8671712ca7fa72ec9b25acac81ec6b8ffe39ffd49f",
     "b1bd71df8472f34a410bdc1177b723111a8c52ec2ca2b655d14a93fc97c3ee56",
-    "c9830c0792fde335d0e16e9534552bf8e8074c0f6bbd4bd42b8b998b6eb08b96"
+    "c9830c0792fde335d0e16e9534552bf8e8074c0f6bbd4bd42b8b998b6eb08b96",
+    "eaf85bb970e5a561eea9d310bcc0a7f3322ca880d423d1ac87f57a6cf1627139"
   ],
   "works": [
     {
@@ -147,13 +148,13 @@
     {
       "id": 10,
       "code": "CM-011",
-      "title": "Entre tierras",
+      "title": "tierras",
       "images": [
-        "galeria-obras/528380e84032eb9d6b07da31f228e3b0630afd2607f1797abb5a3e784d0e8838.webp"
+        "galeria-obras/253b6050e539f3f4eada8d4737e5e375cb1787ceff23e04a1f54e28b2507af65.webp"
       ],
-      "digest": "528380e84032eb9d6b07da31f228e3b0630afd2607f1797abb5a3e784d0e8838",
+      "digest": "253b6050e539f3f4eada8d4737e5e375cb1787ceff23e04a1f54e28b2507af65",
       "framing": "contain",
-      "status": "retired",
+      "status": "published",
       "description": "Tiene la extrañeza de llegar a un sitio nuevo llevando todavía el anterior encima. Durante un tiempo, casi sin darte cuenta, vives un poco en los dos."
     },
     {
