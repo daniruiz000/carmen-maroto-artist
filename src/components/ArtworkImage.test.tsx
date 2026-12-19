@@ -14,3 +14,11 @@ test("does not apply the framing to other photographs or replacements", () => {
   render(<ArtworkImage src="/galeria-obras/replacement.webp" alt="Otra obra" />);
   expect(screen.getByRole("img", { name: "Otra obra" })).toHaveAttribute("src", "/galeria-obras/replacement.webp");
 });
+
+test("frames Tierras y aguas separately around its own canvas boundary", () => {
+  const src = "/galeria-obras/77a9101adade73311368a9e1d5f04049c87a6972f626f7c568cde43cfd467389.webp";
+  const { container } = render(<ArtworkImage src={src} alt="Tierras y aguas" />);
+  expect(screen.getByRole("img", { name: "Tierras y aguas" })).toHaveAttribute("viewBox", "0 15 1297 1697");
+  expect(container.querySelector("image")).toHaveAttribute("href", src);
+  expect(container.querySelector("polygon")).toHaveAttribute("points", "43,39 1272,16 1296,1711 0,1699 0,1450");
+});
