@@ -37,8 +37,9 @@ export function verifyHeaders(headers) {
   const value = m[2].trim();
   if (!value || /^[:"“”«»]/u.test(value)) reject('asunto-no-valido');
   if (m[1].toLowerCase() === 'retirar') {
-    if (!/^CM-\d{3,5}$/i.test(value)) reject('codigo-no-valido');
-    const id = Number(value.slice(3)) - 1;
+    const code = /^(?:obra\s+)?(?:\(\s*(CM-\d{3,5})\s*\)|(CM-\d{3,5}))$/iu.exec(value);
+    if (!code) reject('codigo-no-valido');
+    const id = Number((code[1] ?? code[2]).slice(3)) - 1;
     if (id < 0) reject('codigo-no-valido');
     return { type: 'remove', id };
   }

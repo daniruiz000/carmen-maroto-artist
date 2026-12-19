@@ -92,3 +92,17 @@ test('small subject typos are accepted without accepting an ambiguous command', 
     assert.throws(() => verifyHeaders(headers(subject)));
   }
 });
+
+test('retirement tolerates Obra or paired parentheses around one exact code only', () => {
+  for (const [subject, id] of [
+    ['Retirar (CM-015)', 14], ['Retirar Obra CM-009', 8],
+    ['«Retirar: obra ( cm-015 )»', 14], ['Retirar: CM-009', 8],
+  ]) assert.deepEqual(verifyHeaders(headers(subject)), {type:'remove', id});
+  for (const subject of [
+    'Retirar (CM-015', 'Retirar CM-015)', 'Retirar ((CM-015))', 'Retirar (Obra CM-015)',
+    'Retirar (CM-015 CM-009)', 'Retirar CM-015 y CM-009', 'Retirar Obra CM-015, CM-009',
+    'Retirar ObraCM-009', 'Retirar Todas (CM-015)', 'Retirar Obra CM-015 por favor',
+    'Retirar Obra CM-000', 'Retirar (CM-15)', 'Retirar Obra CM-123456',
+  ]) assert.throws(() => verifyHeaders(headers(subject)), {code:'codigo-no-valido'});
+  assert.deepEqual(verifyHeaders(headers('Añadir Obra (CM-015)')), {type:'add', title:'Obra (CM-015)'});
+});
