@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "nextId": 16,
+  "nextId": 17,
   "processed": [
     "31e60d0ee648d679bb4ccb94d5524ff69bebfa2a48bef4648bf5628e69f378e1",
     "e6dc915d716acbd8d58205014fe237092f5c4168383c274bc8b2b9d98bc623ee",
@@ -11,7 +11,8 @@
     "d00b926e73dca4f4f3a87f8671712ca7fa72ec9b25acac81ec6b8ffe39ffd49f",
     "b1bd71df8472f34a410bdc1177b723111a8c52ec2ca2b655d14a93fc97c3ee56",
     "c9830c0792fde335d0e16e9534552bf8e8074c0f6bbd4bd42b8b998b6eb08b96",
-    "eaf85bb970e5a561eea9d310bcc0a7f3322ca880d423d1ac87f57a6cf1627139"
+    "eaf85bb970e5a561eea9d310bcc0a7f3322ca880d423d1ac87f57a6cf1627139",
+    "d0c8f0b454015b566d189e5f154c7c1c4275163be621024c57865f2ff917dd01"
   ],
   "works": [
     {
@@ -204,6 +205,18 @@
       "framing": "contain",
       "status": "published",
       "description": "Da la sensación de llegar a un lugar cuando el viento acaba de amainar. Quedan surcos en la arena, y dan ganas de seguirlos hasta donde el paisaje se desdibuja."
+    },
+    {
+      "id": 15,
+      "code": "CM-016",
+      "title": "confusión",
+      "images": [
+        "galeria-obras/fb08dfe3ccff3cdf252c252c17e628fbc99d89ffbdbaf68de3c2d2794b928ca4.webp"
+      ],
+      "digest": "fb08dfe3ccff3cdf252c252c17e628fbc99d89ffbdbaf68de3c2d2794b928ca4",
+      "framing": "contain",
+      "status": "published",
+      "description": "Como cuando demasiados pensamientos se cruzan y ninguno termina de hacerse claro. Cuanto más tiempo se permanece ante la obra, más fácil resulta encontrar pequeños instantes de calma dentro del desorden."
     }
   ]
 }
