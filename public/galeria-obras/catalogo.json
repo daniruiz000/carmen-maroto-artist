@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "nextId": 17,
+  "nextId": 18,
   "processed": [
     "31e60d0ee648d679bb4ccb94d5524ff69bebfa2a48bef4648bf5628e69f378e1",
     "e6dc915d716acbd8d58205014fe237092f5c4168383c274bc8b2b9d98bc623ee",
@@ -12,7 +12,8 @@
     "b1bd71df8472f34a410bdc1177b723111a8c52ec2ca2b655d14a93fc97c3ee56",
     "c9830c0792fde335d0e16e9534552bf8e8074c0f6bbd4bd42b8b998b6eb08b96",
     "eaf85bb970e5a561eea9d310bcc0a7f3322ca880d423d1ac87f57a6cf1627139",
-    "d0c8f0b454015b566d189e5f154c7c1c4275163be621024c57865f2ff917dd01"
+    "d0c8f0b454015b566d189e5f154c7c1c4275163be621024c57865f2ff917dd01",
+    "d7595034c4a5a1248998dcc9f052e4ed47bdb8a925775b2f16178ac43ca98892"
   ],
   "works": [
     {
@@ -26,8 +27,7 @@
       "explain": "Exploración de luz en Primavera.",
       "alt": "Picture 0",
       "framing": "cover",
-      "status": "published",
-      "description": "Tiene la alegría tranquila de volver a abrir las ventanas después del invierno. De pronto apetece quedarse un rato más donde da el sol."
+      "status": "published"
     },
     {
       "id": 1,
@@ -39,8 +39,7 @@
       "explain": "El caos ordenado.",
       "alt": "Picture 1",
       "framing": "cover",
-      "status": "published",
-      "description": "Al principio cuesta saber dónde mirar. Después, el desorden se vuelve familiar, como el ruido de muchas conversaciones en una casa donde te sientes a gusto."
+      "status": "published"
     },
     {
       "id": 2,
@@ -52,8 +51,7 @@
       "explain": "La fragilidad de la existencia.",
       "alt": "Picture 2",
       "framing": "cover",
-      "status": "published",
-      "description": "Da un poco de vértigo: el equilibrio parece a punto de romperse y, aun así, se sostiene. Cuesta apartar la vista por si algo cambia."
+      "status": "published"
     },
     {
       "id": 3,
@@ -65,8 +63,7 @@
       "explain": "Un viaje al abismo de la textura.",
       "alt": "Picture 3",
       "framing": "cover",
-      "status": "published",
-      "description": "Mirarlo de cerca da la impresión de asomarse a un lugar sin saber qué hay al fondo. Inquieta un poco y, aun así, dan ganas de acercarse."
+      "status": "published"
     },
     {
       "id": 4,
@@ -78,8 +75,7 @@
       "explain": "El susurro silencioso.",
       "alt": "Picture 4",
       "framing": "cover",
-      "status": "published",
-      "description": "Tiene la intimidad de una habitación cuando acaba de irse todo el mundo. Al principio se nota la ausencia; al rato, el silencio hace compañía."
+      "status": "published"
     },
     {
       "id": 5,
@@ -91,8 +87,7 @@
       "explain": "La danza efímera.",
       "alt": "Picture 5",
       "framing": "cover",
-      "status": "published",
-      "description": "Queda la ligereza de un baile improvisado. Los trazos se encuentran y se sueltan como dos personas que, por un momento, aciertan el paso sin pensarlo."
+      "status": "published"
     },
     {
       "id": 6,
@@ -104,8 +99,7 @@
       "explain": "Espejo de abstracción.",
       "alt": "Picture 6",
       "framing": "cover",
-      "status": "published",
-      "description": "Invita a quedarse quieto delante, como cuando uno mira por la ventana sin fijarse en nada. Al cabo de un rato, la mirada acaba volviendo hacia dentro."
+      "status": "published"
     },
     {
       "id": 7,
@@ -117,8 +111,7 @@
       "explain": "El eco de la mente.",
       "alt": "Picture 7",
       "framing": "cover",
-      "status": "published",
-      "description": "Así vuelve a veces un recuerdo: primero se siente, luego se reconoce. Cuando intentas precisar qué pasó, te das cuenta de que lo que recuerdas es cómo te dejó."
+      "status": "published"
     },
     {
       "id": 8,
@@ -130,8 +123,7 @@
       "explain": "La sinfonía de las pinceladas y las sombras.",
       "alt": "Picture 8",
       "framing": "cover",
-      "status": "retired",
-      "description": "La mirada se demora en el espacio entre dos líneas, como en la pausa de una canción conocida. Por un instante, lo que aún no ha sonado es lo que más se siente."
+      "status": "retired"
     },
     {
       "id": 9,
@@ -143,8 +135,7 @@
       "explain": "Clau en Rosa.",
       "alt": "Picture 9",
       "framing": "cover",
-      "status": "published",
-      "description": "Hay una ternura que se deja ver poco a poco. Debajo queda la aspereza de los días difíciles, como cuando un recuerdo querido todavía escuece un poco."
+      "status": "published"
     },
     {
       "id": 10,
@@ -155,8 +146,7 @@
       ],
       "digest": "253b6050e539f3f4eada8d4737e5e375cb1787ceff23e04a1f54e28b2507af65",
       "framing": "contain",
-      "status": "published",
-      "description": "Tiene la extrañeza de llegar a un sitio nuevo llevando todavía el anterior encima. Durante un tiempo, casi sin darte cuenta, vives un poco en los dos."
+      "status": "published"
     },
     {
       "id": 11,
@@ -167,8 +157,7 @@
       ],
       "digest": "77a9101adade73311368a9e1d5f04049c87a6972f626f7c568cde43cfd467389",
       "framing": "contain",
-      "status": "published",
-      "description": "Deja la calma que llega después de una crecida. Cuando el agua baja, vuelves a reconocer el terreno, aunque el cauce ya no pasa por el mismo sitio."
+      "status": "published"
     },
     {
       "id": 12,
@@ -179,8 +168,7 @@
       ],
       "digest": "f338ecedecb93a86f706eb08b0f96df91a621dfe50c4022a3ab8d3d1f34eb648",
       "framing": "contain",
-      "status": "published",
-      "description": "Por momentos parece que vas a reconocer una letra o una figura. Cuando se te escapa, queda esa duda tan familiar: si estaba ahí o la pusiste tú."
+      "status": "published"
     },
     {
       "id": 13,
@@ -191,8 +179,7 @@
       ],
       "digest": "9cd8ac1dab4a58ca8e21d013a363f896b99a4fe168f23da55c994fdee84b1a69",
       "framing": "contain",
-      "status": "published",
-      "description": "La superficie parece en calma hasta que una franja áspera la atraviesa. Tiene la fuerza de algo que ha aguantado mucho y, al fin, deja una marca."
+      "status": "published"
     },
     {
       "id": 14,
@@ -203,8 +190,7 @@
       ],
       "digest": "9e0ca485a042b4e5bb8cca12c5dc7cc22625f3e1ce07134a420d2a1d5a268ec9",
       "framing": "contain",
-      "status": "published",
-      "description": "Da la sensación de llegar a un lugar cuando el viento acaba de amainar. Quedan surcos en la arena, y dan ganas de seguirlos hasta donde el paisaje se desdibuja."
+      "status": "published"
     },
     {
       "id": 15,
@@ -215,8 +201,18 @@
       ],
       "digest": "fb08dfe3ccff3cdf252c252c17e628fbc99d89ffbdbaf68de3c2d2794b928ca4",
       "framing": "contain",
-      "status": "published",
-      "description": "Como cuando demasiados pensamientos se cruzan y ninguno termina de hacerse claro. Cuanto más tiempo se permanece ante la obra, más fácil resulta encontrar pequeños instantes de calma dentro del desorden."
+      "status": "published"
+    },
+    {
+      "id": 16,
+      "code": "CM-017",
+      "title": "Oleaje",
+      "images": [
+        "galeria-obras/c8a68596e44c80343d371c012f78193ebfcdf3eb103c715b16d5b7fe0f0ef91d.webp"
+      ],
+      "digest": "c8a68596e44c80343d371c012f78193ebfcdf3eb103c715b16d5b7fe0f0ef91d",
+      "framing": "contain",
+      "status": "published"
     }
   ]
 }

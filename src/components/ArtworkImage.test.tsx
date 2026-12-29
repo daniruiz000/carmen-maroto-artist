@@ -22,3 +22,12 @@ test("frames Tierras y aguas separately around its own canvas boundary", () => {
   expect(container.querySelector("image")).toHaveAttribute("href", src);
   expect(container.querySelector("polygon")).toHaveAttribute("points", "43,39 1272,16 1296,1711 0,1699 0,1450");
 });
+
+
+test("frames Oleaje to its rectangular canvas without altering the source photograph", () => {
+  const src = "/galeria-obras/c8a68596e44c80343d371c012f78193ebfcdf3eb103c715b16d5b7fe0f0ef91d.webp";
+  const { container } = render(<ArtworkImage src={src} alt="Oleaje" />);
+  expect(screen.getByRole("img", { name: "Oleaje" })).toHaveAttribute("viewBox", "0 0 1800 1333");
+  expect(container.querySelector("foreignObject img")).toHaveAttribute("src", src);
+  expect(container.querySelector("foreignObject")).toHaveAttribute("overflow", "hidden");
+});

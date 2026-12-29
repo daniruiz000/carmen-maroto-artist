@@ -29,6 +29,23 @@ const ArtworkImage = ({ src, alt, loading, decoding }: Props) => {
     </svg>;
   }
 
+  // Oleaje: keep the original photograph and frame the near-horizontal lower canvas edge.
+  if (src.endsWith("/c8a68596e44c80343d371c012f78193ebfcdf3eb103c715b16d5b7fe0f0ef91d.webp")) {
+    return <svg className="artwork-image--canvas" viewBox="0 0 1800 1333" width="1800" height="1333"
+      role={alt ? "img" : undefined} aria-label={alt || undefined} aria-hidden={!alt || undefined}>
+      <foreignObject width="1800" height="1333" overflow="hidden">
+        <img src={src} alt="" style={{
+          width: 1800,
+          height: 1350,
+          maxWidth: "none",
+          maxHeight: "none",
+          transformOrigin: "0 0",
+          transform: "matrix3d(1.015873015873, 0, 0, 0.000008818342, 0, 1.007558578987, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)",
+        }} />
+      </foreignObject>
+    </svg>;
+  }
+
   if (!crop) return <img src={src} alt={alt} loading={loading} decoding={decoding} />;
 
   // Frame only the referenced photographs along the actual canvas edges; the source pixels remain unchanged.
